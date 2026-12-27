@@ -1,0 +1,81 @@
+{
+  "simulator": "OpenModelica 1.27.2",
+  "modelica_standard_library": "4.1.0",
+  "library_source": "https://github.com/modelica/ModelicaStandardLibrary/tree/v4.1.0",
+  "library_tarball_sha256": "39b0b3bbb8fc5f2ef3e436a4a0d635d764b890bf968e64ff4e15e558515fc430",
+  "example": "Modelica.Electrical.PowerConverters.Examples.DCDC.HBridge.HBridge_DC_Drive",
+  "motor_is_catalog_model": false,
+  "python": "3.14.7",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "duty_percent": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+  ],
+  "supply_V": 100,
+  "carrier_Hz": 1000,
+  "bridge_pulse_Hz_in_interior_conditions": 2000,
+  "duration_s": 4.0,
+  "armature_R_ohm": 0.05,
+  "armature_L_H": 0.0015,
+  "smoothing_L_H": 0.0045,
+  "rotor_J_kg_m2": 0.15,
+  "stator_fixed": true,
+  "rated_rpm": 1425,
+  "nominal_armature_V": 100,
+  "nominal_armature_A": 100,
+  "reference_speed_rad_s": 149.22565104551515,
+  "Ke_V_per_rad_s": 0.6366197723675815,
+  "Kt_Nm_per_A": 0.6366197723675815,
+  "friction_P_at_ref_W": 100,
+  "friction_speed_exponent": 2,
+  "fan_load_magnitude_at_ref_Nm": 50,
+  "scheduled_load_Nm": 0,
+  "initial_current_A": 0,
+  "initial_speed_rad_s": 0,
+  "initial_angle_rad": 0,
+  "copper_temperature_K": 293.15,
+  "resistance_temperature_coefficient": 0,
+  "brush_core_stray_losses": "disabled by example defaults",
+  "bridge_on_resistance_per_device_ohm": 1e-05,
+  "bridge_off_conductance_per_device_S": 1e-05,
+  "bridge_knee_voltage_V": 0,
+  "solver": "DASSL with switching events",
+  "tolerance": 1e-08,
+  "max_solver_steps_us": [
+    50,
+    25,
+    12.5
+  ],
+  "native_output_steps_us": [
+    50,
+    25,
+    12.5
+  ],
+  "primary_solver_step_us": 25,
+  "published_trace_step_s": 0.00025,
+  "waveform_time_range_s": [
+    0.01,
+    0.013
+  ],
+  "steady_windows_s": [
+    [
+      3.6,
+      3.8
+    ],
+    [
+      3.8,
+      4
+    ]
+  ],
+  "steady_threshold": "max(0.02 rpm, 0.01% of final mean)",
+  "max_allowed_convergence_error_rpm": {
+    "steady": 0.1,
+    "shared_transient_grid": 0.5
+  },
+  "openmodelica_build_output": "true\ntrue\ntrue\ntrue\ntrue\n\"Warning: This version of ModelicaServices does not appear to be patched for use with OpenModelica, consider using a version distributed by OpenModelica instead to avoid compatibility issues.\n\"\n{\"/tmp/pwm-study.vBxA7S84/PWMExperiment\", \"PWMExperiment_init.xml\"}\n\"\""
+}

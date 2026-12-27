@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PWM과 DC 모터 | 과학탐구실험2</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="assets/slides.css">
+</head>
+<body>
+<main id="stage" aria-label="PWM 가상 실험 발표">
+  <header><span class="brand"><i></i>PWM × DC MOTOR</span><span>과학탐구실험2 · 과학적 탐구 질문 만들기와 주제 발표</span></header>
+  <div id="scene3d"><canvas id="motor-canvas" aria-label="실험값을 느리게 표현한 설명용 3D 모터"></canvas></div>
+  <div id="scene-labels" aria-hidden="true"></div>
+  <div id="render-error" hidden>3D 화면을 표시할 수 없습니다. Chrome 또는 Edge에서 그래픽 가속을 켠 뒤 다시 열어 주세요.</div>
+
+  <section class="slide active" data-slide="0" aria-labelledby="title0">
+    <div class="copy intro">
+      <p class="eyebrow">전기 신호로 기계의 움직임을 바꾸다</p>
+      <h1 id="title0">PWM 듀티비와<br>DC 모터의<br><em>회전 속도</em></h1>
+      <p class="lead">전원을 더 오래 켜면,<br>모터는 얼마나 빨라질까?</p>
+      <p class="small origin">관심의 출발 · 전기·기계공학의 연결인 모터 제어<br>참고 · TI의 모터 제어 설명, Modelica 모터 예제</p>
+    </div>
+    <div class="hero-caption"><span>OpenModelica 가상 실험</span><strong>80% <b>→</b> 1,160.40 <small>RPM</small></strong></div>
+    <p class="disclosure">설명용 3D 모터 · 회전은 표시 RPM의 1/40 속도</p>
+  </section>
+
+  <section class="slide" data-slide="1" aria-labelledby="title1" inert>
+    <div class="top-copy"><p class="eyebrow">모터 내부에서 일어나는 일</p><h2 id="title1">전기가 회전이 되는 과정</h2></div>
+    <div class="anatomy-text" id="anatomy-text">
+      <div><span class="dot magnet"></span><h3>고정 자석</h3><p>회전자 주위에 자기장 형성</p></div>
+      <div><span class="dot copper"></span><h3>회전자와 코일</h3><p>전류가 흐르면 회전시키는 힘 발생</p></div>
+      <div><span class="dot graphite"></span><h3>브러시·정류자</h3><p>회전에 맞춰 코일의 전류 방향 전환</p></div>
+    </div>
+    <div class="principle-line"><span>자기장</span><b>＋</b><span>코일의 전류</span><b>→</b><strong>회전시키는 힘, 토크</strong></div>
+    <button class="text-button replay" id="explode-replay">↻ 분해 다시 보기</button>
+    <p class="disclosure">구조를 단순화한 설명용 모형 · 도면 및 실제 제품의 치수를 재현한 모델이 아님</p>
+  </section>
+
+  <section class="slide" data-slide="2" aria-labelledby="title2" inert>
+    <div class="copy pwm-copy"><p class="eyebrow">PWM · 펄스 폭 변조</p><h2 id="title2">한 주기 중<br>켜진 시간의 비율</h2>
+      <div class="fraction"><span>켜진 시간</span><hr><span>한 주기의 시간</span><b>× 100%</b></div>
+      <p class="lead">듀티비를 바꾸면<br>평균 구동 전압이 달라진다.</p>
+      <div class="duty-options" data-control="pwm" aria-label="PWM 듀티비 선택"></div>
+      <p class="small">선택 가능한 값은 실험한 6개 조건입니다.</p>
+    </div>
+    <div class="pwm-readout"><span>듀티비 <b id="pwm-duty">60%</b></span><strong><span id="pwm-rpm">877.36</span> <small>RPM</small></strong></div>
+    <div class="wave-block"><div class="chart-topline"><span>브리지 출력 전압</span><span>원본 CSV · 10–11.5 ms</span></div><svg id="wave-chart" viewBox="0 0 650 160" aria-label="선택 조건의 실제 PWM 전압 파형"></svg></div>
+    <p class="disclosure">반송 삼각파 1 kHz · 이 회로의 출력 펄스 2 kHz (20–80%) · 회전 1/40 속도</p>
+  </section>
+
+  <section class="slide" data-slide="3" aria-labelledby="title3" inert>
+    <div class="top-copy"><p class="eyebrow">탐구 질문과 실험 설계</p><h2 id="title3">같은 모터에서, 듀티비만 바꾸면?</h2></div>
+    <div class="method-input"><span class="eyebrow">바꾸는 조건 · 독립변인</span><h3>PWM 듀티비</h3><p class="method-duties">0 · 20 · 40<br>60 · 80 · 100<span>%</span></p><p>전압 파형의 켜진 비율 확인</p></div>
+    <div class="method-output"><span class="eyebrow">관찰하는 결과 · 종속변인</span><h3>정상상태 RPM</h3><p>모델이 계산한 각속도<br><span class="accent">ω × 60 / 2π → RPM</span></p><p class="small">4초 실행 후 마지막 0.20초 평균</p></div>
+    <div class="method-flow"><span>구동 조건 입력</span><b>→</b><strong>OpenModelica 계산</strong><b>→</b><span>속도 데이터 관찰</span></div>
+    <p class="method-model-caption">60% 조건 예시 · 877.36 RPM · 설명용 3D, 회전 1/40 속도</p>
+    <div class="controls-line"><span>같게 유지</span><p>100 V · 모터·마찰·팬 부하 모델 · 반송 주파수 1 kHz · 초기 전류·속도 0</p></div>
+    <p class="disclosure">PWM은 속도를 제어하는 방식 · 이번 관찰값은 실제 센서 측정이 아닌 수치 시뮬레이션 결과</p>
+  </section>
+
+  <section class="slide" data-slide="4" aria-labelledby="title4" inert>
+    <div class="top-copy"><p class="eyebrow">시간에 따른 변화</p><h2 id="title4">잠시 빨라졌다가, 일정한 속도로</h2></div>
+    <div class="transient-chart"><svg id="time-chart" viewBox="0 0 860 420" aria-label="듀티비별 시간에 따른 실제 RPM 변화"></svg></div>
+    <div class="time-readout"><p>60% 조건 · 기록 재생</p><strong id="time-rpm">0.00 <small>RPM</small></strong><p id="time-clock">t = 0.00 s</p><button class="text-button" id="trace-replay">↻ 4초 기록 다시 보기</button></div>
+    <div class="transient-note"><b>정상상태</b><p>3.8–4.0 s의 평균으로 비교<br>시동 직후 최고 속도와 구분</p></div>
+    <p class="disclosure">선: 원본 CSV 표본 · 기록 시간 1/2배속 · 3D 회전은 표시 RPM의 1/40 속도</p>
+  </section>
+
+  <section class="slide" data-slide="5" aria-labelledby="title5" inert>
+    <div class="top-copy"><p class="eyebrow">실험 결과</p><h2 id="title5">듀티비가 높을수록 회전 속도가 증가했다</h2></div>
+    <div class="result-chart"><svg id="result-chart" viewBox="0 0 860 430" aria-label="6개 실험 조건의 정상상태 RPM"></svg></div>
+    <div class="result-readout"><span id="result-duty">100%</span><strong><span id="result-rpm">1,439.09</span><small>RPM</small></strong><p>정상상태 · 마지막 0.20초 평균</p></div>
+    <div class="result-controls"><div class="duty-options" data-control="result" aria-label="결과 조건 선택"></div><button class="text-button" id="compare-play">▷ 조건 순서대로 보기</button></div>
+    <p class="disclosure">점: 실험값 · 점 사이 선: 추세를 읽기 위한 연결 · 회전은 표시 RPM의 1/40 속도</p>
+  </section>
+
+  <section class="slide" data-slide="6" aria-labelledby="title6" inert>
+    <div class="copy explain-copy"><p class="eyebrow">결과의 해석</p><h2 id="title6">직선에 가깝지만,<br>정확한 정비례는 아니다</h2>
+      <div class="causal"><p><b>속도 증가</b><span>팬 부하·마찰 증가</span></p><p><b>더 큰 토크 필요</b><span>전류 증가</span></p><p><b>저항에서 전압 손실 증가</b><span>속도의 증가폭이 조금씩 감소</span></p></div>
+    </div>
+    <div class="comparison-note"><span>40% 조건에서</span><div><p><small>실험값</small><strong>589.77</strong></p><b>−</b><p><small>정비례 기준*</small><strong>575.64</strong></p><b>=</b><p><small>차이</small><strong>14.13 <i>RPM</i></strong></p></div><p class="small">100% 속도의 약 0.98% · 차이는 작지만 수치 오차보다 큼</p></div>
+    <p class="disclosure">* 0%와 100% 결과를 잇는 직선 기준 · 팬과 마찰의 같은 법칙을 적용해도 부하 토크는 속도에 따라 달라짐</p>
+  </section>
+
+  <section class="slide" data-slide="7" aria-labelledby="title7" inert>
+    <div class="copy conclusion-copy"><p class="eyebrow">이번 모델에서 얻은 답</p><h2 id="title7">듀티비는<br>모터의 속도를 바꾼다</h2>
+      <p class="lead">높은 듀티비 → 높은 정상상태 RPM<br>부하가 있어 정확한 정비례는 아님</p>
+      <div class="closing-rule"></div><p class="limits"><b>적용 범위</b><br>예제 모터와 설정한 팬 부하의 결과<br>전류 제한·발열·정지 마찰 등은 미반영</p>
+      <p class="next-question"><b>다음 탐구</b> 같은 듀티비에서 부하를 바꾸면?</p>
+    </div>
+    <div class="validation-note"><span>시간 간격을 줄여 확인</span><strong>&lt; 0.00002 <small>RPM</small></strong><p>25 → 12.5 µs · 정상상태 값의 최대 차이</p></div>
+    <button class="source-open" data-open="sources">근거 자료와 실험 설정 보기 ↗</button>
+    <p class="disclosure">18회는 수치 검증 실행 · 100% 시동 전류 약 600 A 등 순간값은 실제 제품의 성능 예측에 사용하지 않음</p>
+  </section>
+
+  <footer><span id="slide-name">질문</span><nav id="slide-dots" aria-label="장면 선택"></nav><div class="footer-controls"><span id="counter">01 / 08</span><button id="prev" aria-label="이전 장면">←</button><button id="next" aria-label="다음 장면">→</button><button id="auto" aria-label="자동 발표 켜기">▷</button><button id="notes" title="발표 대본 (N)">대본</button><button id="sources" title="출처 (S)">출처</button><button id="fullscreen" title="전체 화면 (F)" aria-label="전체 화면">⛶</button></div></footer>
+  <div class="playback-progress"><i id="progress-bar"></i></div>
+  <div class="loading" id="loading"><span class="loading-ring"></span><p>3D 모터를 준비하고 있습니다</p></div>
+  <dialog id="modal"><button class="modal-close" aria-label="닫기">×</button><div id="modal-content"></div></dialog>
+</main>
+<script src="assets/data.js"></script><script src="assets/notes.js"></script><script src="assets/app.js?v=motor-20261112"></script>
+</body></html>

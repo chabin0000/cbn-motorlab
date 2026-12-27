@@ -4,6 +4,13 @@ MB365E 모터를 무부하로 구동해 PWM 듀티비와 회전 속도, 기동�
 
 [실험 보고서 PDF](report/MotorLab.pdf) · [편집 가능한 Word 문서](report/MotorLab.docx) · [1차와 2차 비교](CBN%20MotorLab/실물%20조립/CDE-2/재측정%20비교.md) · [조건별 비교 CSV](CBN%20MotorLab/실물%20조립/CDE-2/comparison.csv)
 
+
+## 자료 바로가기
+
+- [최종 탐구보고서 PDF](report/MotorLab.pdf) · [Word](report/MotorLab.docx)
+- [실물 실험 종합 결과](CBN%20MotorLab/실물%20조립/CDE-2/실험%20종합%20결과.md) · [재측정 비교](CBN%20MotorLab/실물%20조립/CDE-2/재측정%20비교.md) · [측정값 요약 CSV](CBN%20MotorLab/실물%20조립/CDE-2/summary.csv)
+- [가상실험 결과 정리](실험_결과_정리.md) · [온라인 발표자료](https://pwm-motor-lab-2026.web.app/?v=motor-20261112) · [발표자료 파일](presentation/)
+
 ## 관찰한 결과
 
 8 V 설정과 2 kHz PWM에서 듀티비를 높이면 회전 속도가 증가했다. 듀티비 20%에서 평균 601.4 RPM, 100%에서 4,021.3 RPM이었다. 실물과 가상 모델의 속도를 각각 100% 조건의 속도로 나눠 비교했을 때 여섯 조건의 평균절대차는 2.58%p였다.
